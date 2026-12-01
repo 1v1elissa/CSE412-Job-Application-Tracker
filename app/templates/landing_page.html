@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | Job Application Tracker{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="landing-container">
+
+    <div class="landing-content">
+
+        <h2>Stay Organized. Find Your Next Opportunity.</h2>
+
+        <p>
+            Keep track of your job applications, explore open positions,
+            and manage your job search all in one place.
+        </p>
+
+        <div class="landing-actions">
+            <a href="{{ url_for('login') }}" class="landing-button">
+                Log In
+            </a>
+            <a href="{{ url_for('signup') }}" class="signup-button">
+                Sign Up
+            </a>
+        </div>
+
+    </div>
+
+    <div class="landing-features">
+
+        <div class="landing-feature">
+            <h3>Track Applications</h3>
+            <p>Keep your applications organized and monitor their progress.</p>
+        </div>
+
+        <div class="landing-feature">
+            <h3>Explore Opportunities</h3>
+            <p>Discover job openings and find positions that match your skills.</p>
+        </div>
+
+        <div class="landing-feature">
+            <h3>Manage Interviews</h3>
+            <p>Keep track of interview dates, notes, and contacts.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

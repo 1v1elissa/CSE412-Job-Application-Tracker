@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Job Application Tracker{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <h2>Dashboard</h2>
+    <p>Your job search at a glance.</p>
+
+    <!-- Search Open Positions -->
+    <section class="position-search">
+
+        <h3>Search Open Positions</h3>
+
+        <form method="GET" action="#">
+            <div class="search-bar">
+                <input type="text"
+                       name="keyword"
+                       placeholder="Search by job title or keyword">
+                <button type="submit">Search</button>
+            </div>
+
+            <div class="search-filters">
+                <select name="company">
+                    <option value="">All Companies</option>
+                </select>
+
+                <select name="job_type">
+                    <option value="">All Job Types</option>
+                </select>
+
+                <select name="work_mode">
+                    <option value="">All Work Modes</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                </select>
+
+                <input type="text"
+                       name="location"
+                       placeholder="Location">
+            </div>
+        </form>
+
+    </section>
+
+    <!-- Application Overview -->
+    <section class="dashboard-overview">
+
+        <div class="dashboard-card">
+            <h3>Total Applications</h3>
+            <p class="dashboard-count">{{ total_applications }}</p>
+            <a href="#">View Applications</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Interviews</h3>
+            <p class="dashboard-count">{{ total_interviews }}</p>
+            <a href="#">View Interviews</a>
+        </div>
+
+    </section>
+
+    <!-- Positions Based on Skills -->
+    <section class="recommended-positions">
+
+        <h3>Positions Based on Your Skills</h3>
+
+        <p>
+            Explore positions that match your skills and see which
+            qualifications you may still need.
+        </p>
+
+        <!-- Suggested positions will be loaded from the database here -->
+
+    </section>
+
+    <!-- Recent Applications -->
+    <section class="recent-applications">
+
+        <h3>Recent Applications</h3>
+
+        {% if recent_applications %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Position</th>
+                    <th>Date Applied</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in recent_applications %}
+                <tr>
+                    <td>{{ application[1] }}</td>
+                    <td>{{ application[2] }}</td>
+                    <td>{{ application[3] }}</td>
+                    <td>{{ application[4] or "No status" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>You haven't added any applications yet.</p>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

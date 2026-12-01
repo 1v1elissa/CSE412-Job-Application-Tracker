@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Job Application Tracker{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="login-container">
+
+    <h2>Welcome Back</h2>
+    <p>Log in to your account to manage your job applications.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+        </div>
+
+        <button type="submit">Log In</button>
+
+    </form>
+
+    <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+
+</section>
+
+{% endblock %}
