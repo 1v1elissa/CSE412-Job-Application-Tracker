@@ -1,9 +1,12 @@
 
 from flask import render_template
 from app.database.database import get_db_connection
+from app.routes.applications import register_application_routes
 
 
 def register_routes(app):
+
+    register_application_routes(app)
 
     @app.route("/")
     def landing_page():
