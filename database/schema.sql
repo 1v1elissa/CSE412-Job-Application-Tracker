@@ -1,8 +1,5 @@
 -- CSE 412 Group 17: Job Application Tracker
 -- Database schema (from the Phase 2 report)
--- Run this first on an empty database, then run seed.sql.
-
--- Strong entities
 
 CREATE TABLE users (
     user_id     SERIAL,
