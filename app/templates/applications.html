@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+
+{% block content %}
+<section class="applications-page">
+    <h2>Applications</h2>
+
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+
+    <details>
+        <summary>+ Add application</summary>
+        <form method="POST" action="{{ url_for('application_create') }}">
+            <label>Position
+                <select name="position_id" required>
+                    {% for p in positions %}
+                    <option value="{{ p[0] }}">{{ p[1] }} — {{ p[2] }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Date applied <input type="date" name="date_applied" required></label>
+            <label>Resume version <input name="resume_version" maxlength="100"></label>
+            <label>Notes <textarea name="notes"></textarea></label>
+            <button type="submit">Add</button>
+        </form>
+    </details>
+
+    {% if applications %}
+    <table>
+        <thead>
+            <tr><th>Company</th><th>Position</th><th>Applied</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        {% for a in applications %}
+            <tr>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('application_status', application_id=a[0]) }}">
+                        <select name="status_label">
+                            {% for s in statuses %}
+                            <option {{ 'selected' if s == a[6] }}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <details>
+                        <summary>Edit</summary>
+                        <form method="POST" action="{{ url_for('application_edit', application_id=a[0]) }}">
+                            <label>Resume version <input name="resume_version" value="{{ a[4] or '' }}" maxlength="100"></label>
+                            <label>Notes <textarea name="notes">{{ a[5] or '' }}</textarea></label>
+                            <button type="submit">Save</button>
+                        </form>
+                    </details>
+                    <form method="POST" action="{{ url_for('application_delete', application_id=a[0]) }}"
+                          onsubmit="return confirm('Delete this application and its interviews?')">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>You haven't added any applications yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

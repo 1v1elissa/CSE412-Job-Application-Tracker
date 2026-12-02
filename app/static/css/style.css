@@ -321,9 +321,7 @@ main {
     background-color: #eef1f5;
 }
 
-
-
-/* ===== Companies & Positions (Gabriela) ===== */
+/* Companies & Positions (Gabriela) */
 .page-subtitle {
     color: #666;
     margin: 8px 0 25px;
@@ -394,4 +392,12 @@ main {
 
 .data-table tr:last-child td {
     border-bottom: none;
+}
+
+/* Applications page */
+.applications-page table { width: 100%; border-collapse: collapse; background: white; margin-top: 16px; }
+.applications-page th, .applications-page td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+.applications-page th { background-color: #263445; color: white; }
+.applications-page label { display: block; margin: 8px 0; }
+.form-error { color: #b00020; 
 }
