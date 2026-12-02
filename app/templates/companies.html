@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Companies | Job Application Tracker{% endblock %}
+
+{% block content %}
+
+<section class="companies-container">
+
+    <h2>Companies</h2>
+    <p class="page-subtitle">Companies you're tracking and how many positions each one has.</p>
+
+    <!-- Add a company (INSERT) -->
+    <section class="form-card">
+
+        <h3>Add a Company</h3>
+
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('companies') }}">
+            <div class="form-row">
+                <input type="text" name="company_name" placeholder="Company name (required)"
+                       value="{{ form.get('company_name', '') }}" required>
+                <input type="text" name="industry" placeholder="Industry"
+                       value="{{ form.get('industry', '') }}">
+                <input type="text" name="location" placeholder="Location (e.g. Tempe, AZ)"
+                       value="{{ form.get('location', '') }}">
+                <input type="url" name="website" placeholder="Website (https://...)"
+                       value="{{ form.get('website', '') }}">
+                <button type="submit">Add Company</button>
+            </div>
+        </form>
+
+    </section>
+
+    <!-- Company list (QUERY) -->
+    <section class="data-table">
+
+        {% if companies %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Industry</th>
+                    <th>Location</th>
+                    <th>Website</th>
+                    <th>Positions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for company in companies %}
+                <tr>
+                    <td>{{ company[1] }}</td>
+                    <td>{{ company[2] or "—" }}</td>
+                    <td>{{ company[3] or "—" }}</td>
+                    <td>
+                        {% if company[4] %}
+                        <a href="{{ company[4] }}" target="_blank" rel="noopener">{{ company[4] }}</a>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>{{ company[5] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No companies yet. Add one above.</p>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

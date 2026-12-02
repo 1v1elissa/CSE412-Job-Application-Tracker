@@ -1,9 +1,11 @@
 
 from flask import render_template
 from app.database.database import get_db_connection
+from app.routes.companies import register_company_routes
 
 
 def register_routes(app):
+    register_company_routes(app) #companies page (Gabriela Martinez)
 
     @app.route("/")
     def landing_page():
