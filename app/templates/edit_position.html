@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Position | Job Application Tracker{% endblock %}
+
+{% block content %}
+
+<section class = "positions-container"> 
+    <h2>Edit Position</h2>
+    <p class="page-subtitle"><a href="{{ url_for('positions') }}">Back to Positions</a></p>
+
+    <section class="form-card">
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+          <form method="POST" action="{{ url_for('edit_position', position_id=position[0]) }}">
+
+            <div class="form-grid">
+                <label>Company
+                    <select name="company_id" required>
+                        {% for company in companies %}
+                        <option value="{{ company[0] }}" {% if company[0] == position[1] %}selected{% endif %}>{{ company[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>Job title
+                    <input type="text" name="job_title" value="{{ position[2] }}" required>
+                </label>
+
+                <label>Salary
+                    <input type="number" name="salary" min="0" step="0.01" value="{{ position[3] if position[3] is not none else '' }}">
+                </label>
+
+                <label>Job type
+                    <select name="job_type">
+                        <option value="">—</option>
+                        {% for option in ["Internship", "Full-time", "Part-time"] %}
+                        <option value="{{ option }}" {% if position[4] == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>Location
+                    <input type="text" name="location" value="{{ position[5] or '' }}">
+                </label>
+
+                <label>Work mode
+                    <select name="work_mode">
+                        <option value="">—</option>
+                        {% for option in ["Remote", "Hybrid", "On-site"] %}
+                        <option value="{{ option }}" {% if position[6] == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>Deadline
+                    <input type="date" name="deadline" value="{{ position[7] or '' }}">
+                </label>
+
+                <label>Posting URL
+                    <input type="url" name="posting_url" value="{{ position[8] or '' }}">
+                </label>
+            </div>
+
+            <div class="form-row form-row-spaced">
+                <button type="submit">Save Changes</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</section>
+
+{% endblock %}
