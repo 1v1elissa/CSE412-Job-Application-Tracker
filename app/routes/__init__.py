@@ -2,11 +2,13 @@
 from flask import render_template
 from app.database.database import get_db_connection
 from app.routes.companies import register_company_routes
+from app.routes.positions import register_position_routes
 from app.routes.applications import register_application_routes
 
 
 def register_routes(app):
     register_company_routes(app) #companies page (Gabriela Martinez)
+    register_position_routes(app) #positions page (Gabriela Martinez)
 
     register_application_routes(app)
 

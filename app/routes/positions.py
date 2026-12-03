@@ -1,0 +1,90 @@
+import psycopg
+from flask import render_template, request, redirect, url_for
+from psycopg import cursor
+from app.database.database import get_db_connection
+
+
+def register_position_routes(app):
+
+    @app.route("/positions", methods=["GET", "POST"])
+    def positions():
+        error = None
+        connection = get_db_connection()
+
+        try:
+            cursor = connection.cursor()
+
+            if request.method == "POST":
+                company_id = request.form.get("company_id", "")
+                job_title = request.form.get("job_title", "").strip()
+                salary = request.form.get("salary", "").strip() or None
+                job_type = request.form.get("job_type", "").strip() or None
+                location = request.form.get("location", "").strip() or None
+                work_mode = request.form.get("work_mode", "").strip() or None
+                deadline = request.form.get("deadline", "").strip() or None
+                posting_url = request.form.get("posting_url", "").strip() or None
+
+                if not company_id or not job_title:
+                    error = "Company and job title are required."
+                else:
+                    cursor.execute("""
+                        INSERT INTO position
+                            (company_id, job_title, salary, job_type, location,
+                             work_mode, deadline, posting_url, date_posted)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, CURRENT_DATE)
+                    """, (company_id, job_title, salary, job_type, location,
+                          work_mode, deadline, posting_url))
+                    connection.commit()
+                    return redirect(url_for("positions"))
+            cursor.execute("""
+                SELECT
+                    p.position_id,
+                    c.company_name,
+                    p.job_title,
+                    p.job_type,
+                    p.work_mode,
+                    p.location,
+                    p.salary,
+                    p.deadline
+                FROM position p
+                JOIN company c
+                    ON p.company_id = c.company_id
+                ORDER BY p.date_posted DESC, p.position_id DESC
+            """)
+            position_list = cursor.fetchall()
+
+            cursor.execute("SELECT company_id, company_name FROM company ORDER BY company_name")
+            company_list = cursor.fetchall()
+            cursor.close()
+
+        finally:
+            connection.close()
+
+        return render_template(
+            "positions.html",
+            positions=position_list,
+            companies=company_list,
+            error=error,
+            form=request.form,
+            message=request.args.get("message")
+        )
+
+    @app.route("/positions/<int:position_id>/delete", methods=["POST"])
+    def delete_position(position_id):
+        connection = get_db_connection()
+
+        try:
+            cursor = connection.cursor()
+            cursor.execute("DELETE FROM position_skill WHERE position_id = %s", (position_id,))
+            cursor.execute("DELETE FROM position WHERE position_id = %s", (position_id,))
+            connection.commit()
+            message = "Position deleted."
+
+        except psycopg.errors.ForeignKeyViolation:
+            connection.rollback()
+            message = "This position can't be deleted because applications are linked to it."
+
+        finally:
+            connection.close()
+
+        return redirect(url_for("positions", message=message))

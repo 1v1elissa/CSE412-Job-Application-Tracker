@@ -401,3 +401,20 @@ main {
 .applications-page label { display: block; margin: 8px 0; }
 .form-error { color: #b00020; 
 }
+
+
+.form-row-spaced {
+    margin-top: 10px;
+}
+
+.info-message {
+    background-color: #eef1f5;
+    padding: 10px 14px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.data-table .delete-button {
+    background-color: #b00020;
+    padding: 8px 14px;
+}

@@ -7,9 +7,8 @@
 <section class="companies-container">
 
     <h2>Companies</h2>
-    <p class="page-subtitle">Companies you're tracking and how many positions each one has.</p>
+    <p class="page-subtitle">Companies you're tracking and how many positions each one has. <a href="{{ url_for('positions') }}">View and add positions</a></p>
 
-    <!-- Add a company (INSERT) -->
     <section class="form-card">
 
         <h3>Add a Company</h3>
@@ -34,7 +33,6 @@
 
     </section>
 
-    <!-- Company list (QUERY) -->
     <section class="data-table">
 
         {% if companies %}
