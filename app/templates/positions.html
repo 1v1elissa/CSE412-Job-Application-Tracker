@@ -60,6 +60,12 @@
     </section>
 
     <section class="data-table">
+        {% if is_search %}
+        <p class="info-message"> 
+            Search results: {{ positions|length }} matching position{{ "" if positions|length == 1 else "s" }}.
+            <a href="{{ url_for('positions') }}">Show all positions</a>
+        </p>
+        {% endif %}
 
         {% if positions %}
 
@@ -87,7 +93,9 @@
                     <td>{{ position[5] or "—" }}</td>
                     <td>{% if position[6] %}${{ "{:,.0f}".format(position[6]) }}{% else %}—{% endif %}</td>
                     <td>{{ position[7] or "—" }}</td>
-                    <td>
+                    
+                    <td class="row-actions">
+                        <a href="{{ url_for('edit_position', position_id=position[0]) }}" class="edit-link">Edit</a>
                         <form method="POST" action="{{ url_for('delete_position', position_id=position[0]) }}"
                               onsubmit="return confirm('Delete this position?');">
                             <button type="submit" class="delete-button">Delete</button>
@@ -100,7 +108,7 @@
 
         {% else %}
 
-        <p>No positions yet. Add one above.</p>
+            <p>{% if is_search %}No positions match your search.{% else %}No positions yet. Add one above.{% endif %}</p>
 
         {% endif %}
 
