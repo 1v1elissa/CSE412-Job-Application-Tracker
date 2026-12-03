@@ -16,7 +16,7 @@
 
         <h3>Search Open Positions</h3>
 
-        <form method="GET" action="#">
+                <form method="GET" action="{{ url_for('positions') }}">
             <div class="search-bar">
                 <input type="text"
                        name="keyword"
@@ -26,11 +26,17 @@
 
             <div class="search-filters">
                 <select name="company">
-                    <option value="">All Companies</option>
+                   <option value="">All Companies</option>
+                    {% for company in search_companies %}
+                    <option value="{{ company[0] }}">{{ company[1] }}</option>
+                    {% endfor %}
                 </select>
 
                 <select name="job_type">
                     <option value="">All Job Types</option>
+                    {% for job_type in search_job_types %}
+                    <option value="{{ job_type }}">{{ job_type }}</option>
+                    {% endfor %}
                 </select>
 
                 <select name="work_mode">

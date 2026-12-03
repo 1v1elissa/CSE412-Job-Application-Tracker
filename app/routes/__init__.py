@@ -80,6 +80,18 @@ def register_routes(app):
             """, (user_id,))
 
             recent_applications = cursor.fetchall()
+            
+            # For the "Search Open Positions" dropdowns (Gabriela)
+            cursor.execute("SELECT company_id, company_name FROM company ORDER BY company_name")
+            search_companies = cursor.fetchall()
+
+            cursor.execute("""
+                SELECT DISTINCT job_type
+                FROM position
+                WHERE job_type IS NOT NULL
+                ORDER BY job_type
+            """)
+            search_job_types = [row[0] for row in cursor.fetchall()]
             cursor.close()
 
         finally:
@@ -89,7 +101,9 @@ def register_routes(app):
             "dashboard.html",
             total_applications=total_applications,
             total_interviews=total_interviews,
-            recent_applications=recent_applications
+            recent_applications=recent_applications,
+            search_companies=search_companies,
+            search_job_types=search_job_types
         )
 
     @app.route("/db-test")

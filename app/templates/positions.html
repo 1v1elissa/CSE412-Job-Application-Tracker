@@ -60,6 +60,12 @@
     </section>
 
     <section class="data-table">
+        {% if is_search %}
+        <p class="info-message"> 
+            Search results: {{ positions|length }} matching position{{ "" if positions|length == 1 else "s" }}.
+            <a href="{{ url_for('positions') }}">Show all positions</a>
+        </p>
+        {% endif %}
 
         {% if positions %}
 
@@ -102,7 +108,7 @@
 
         {% else %}
 
-        <p>No positions yet. Add one above.</p>
+            <p>{% if is_search %}No positions match your search.{% else %}No positions yet. Add one above.{% endif %}</p>
 
         {% endif %}
 
