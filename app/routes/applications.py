@@ -1,5 +1,5 @@
 import psycopg
-from flask import redirect, render_template, request, url_for
+from flask import redirect, render_template, request, url_for, session
 from app.database.database import get_db_connection
 
 STATUSES = ["Applied", "Under Review", "Interviewing", "Offer", "Rejected", "Withdrawn"]
@@ -7,10 +7,12 @@ STATUSES = ["Applied", "Under Review", "Interviewing", "Offer", "Rejected", "Wit
 
 def register_application_routes(app):
 
-    # Temporary: same hardcoded user as the dashboard, until login exists
-    user_id = 2
-
     def render_list(error=None):
+        user_id = session.get("user_id")
+
+        if user_id is None:
+            return redirect(url_for("login"))
+
         with get_db_connection() as conn:
             applications = conn.execute("""
                 SELECT a.application_id, c.company_name, p.job_title, a.date_applied,
@@ -40,6 +42,11 @@ def register_application_routes(app):
 
     @app.route("/applications/new", methods=["POST"])
     def application_create():
+        user_id = session.get("user_id")
+
+        if user_id is None:
+            return redirect(url_for("login"))
+        
         f = request.form
         try:
             with get_db_connection() as conn:
@@ -58,6 +65,11 @@ def register_application_routes(app):
 
     @app.route("/applications/<int:application_id>/edit", methods=["POST"])
     def application_edit(application_id):
+        user_id = session.get("user_id")
+
+        if user_id is None:
+            return redirect(url_for("login"))
+
         f = request.form
         with get_db_connection() as conn:
             conn.execute("""
@@ -69,6 +81,11 @@ def register_application_routes(app):
 
     @app.route("/applications/<int:application_id>/status", methods=["POST"])
     def application_status(application_id):
+        user_id = session.get("user_id")
+
+        if user_id is None:
+            return redirect(url_for("login"))
+
         status = request.form.get("status_label")
         if status not in STATUSES:
             return render_list("Unknown status."), 400
@@ -85,6 +102,11 @@ def register_application_routes(app):
     @app.route("/applications/<int:application_id>/delete", methods=["POST"])
     def application_delete(application_id):
         # status_update, interview and application_contact cascade in the schema
+        user_id = session.get("user_id")
+
+        if user_id is None:
+            return redirect(url_for("login"))
+
         with get_db_connection() as conn:
             conn.execute("DELETE FROM application WHERE application_id = %s AND user_id = %s",
                          (application_id, user_id))
