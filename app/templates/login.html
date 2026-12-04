@@ -10,6 +10,9 @@
 
     <h2>Welcome Back</h2>
     <p>Log in to your account to manage your job applications.</p>
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
 
     <form method="POST" action="{{ url_for('login') }}">
 
@@ -28,7 +31,8 @@
                    id="password"
                    name="password"
                    placeholder="Enter your password"
-                   required>
+                   required
+                   onkeydown="if (event.key === 'Enter') this.form.requestSubmit();">
         </div>
 
         <button type="submit">Log In</button>

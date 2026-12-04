@@ -2,16 +2,10 @@
 
 {% block title %}Dashboard | Job Application Tracker{% endblock %}
 
-{% block header %}{% endblock %}
-
 {% block content %}
 
 <section class="dashboard-container">
 
-    <h2>Dashboard</h2>
-    <p>Your job search at a glance.</p>
-
-    <!-- Search Open Positions -->
     <section class="position-search">
 
         <h3>Search Open Positions</h3>
@@ -54,7 +48,6 @@
 
     </section>
 
-    <!-- Application Overview -->
     <section class="dashboard-overview">
 
         <div class="dashboard-card">
@@ -71,7 +64,6 @@
 
     </section>
 
-    <!-- Positions Based on Skills -->
     <section class="recommended-positions">
 
         <h3>Positions Based on Your Skills</h3>
@@ -80,12 +72,19 @@
             Explore positions that match your skills and see which
             qualifications you may still need.
         </p>
-
-        <!-- Suggested positions will be loaded from the database here -->
-
+        {% if skill_matched_positions %}
+            {% for position in skill_matched_positions %}
+            <div class="recommended-position-card">
+                <h4>{{ position[2] }}</h4>
+                <p>{{ position[1] }}</p>
+                <p><strong>Matching skills:</strong> {{ position[3] }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No matching positions found yet.</p>
+        {% endif %}
     </section>
 
-    <!-- Recent Applications -->
     <section class="recent-applications">
 
         <h3>Recent Applications</h3>

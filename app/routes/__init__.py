@@ -1,10 +1,11 @@
-
-from flask import render_template
+from flask import render_template, request, redirect, url_for, session
 from app.database.database import get_db_connection
 from app.routes.companies import register_company_routes
 from app.routes.positions import register_position_routes
 from app.routes.applications import register_application_routes
 
+from werkzeug.security import generate_password_hash, check_password_hash
+from psycopg.errors import UniqueViolation
 
 def register_routes(app):
     register_company_routes(app) #companies page (Gabriela Martinez)
@@ -16,19 +17,132 @@ def register_routes(app):
     def landing_page():
         return render_template("landing_page.html")
 
-    @app.route("/login")
+
+    @app.route("/login", methods=["GET", "POST"])
     def login():
+
+        if request.method == "POST":
+
+            email = request.form.get("email")
+            password = request.form.get("password")
+
+            connection = get_db_connection()
+
+            try:
+                cursor = connection.cursor()
+
+                cursor.execute("""
+                    SELECT user_id, name, email, password
+                    FROM users
+                    WHERE email = %s
+                """, (email,))
+
+                user = cursor.fetchone()
+                cursor.close()
+
+            finally:
+                connection.close()
+
+            # Check whether the user exists and the password is correct
+            if user and check_password_hash(user[3], password):
+
+                session["user_id"] = user[0]
+                session["user_name"] = user[1]
+
+                return redirect(url_for("dashboard"))
+
+            return render_template(
+                "login.html",
+                error="Invalid email or password."
+            )
+
         return render_template("login.html")
 
-    @app.route("/signup")
+    @app.route("/signup", methods=["GET", "POST"])
     def signup():
+
+        if request.method == "POST":
+
+            name = request.form.get("name")
+            email = request.form.get("email")
+            password = request.form.get("password")
+            confirm_password = request.form.get("confirm_password")
+
+            # Check whether passwords match
+            if password != confirm_password:
+                return render_template(
+                    "signup.html",
+                    error="Passwords do not match."
+                )
+
+            grad_year = request.form.get("grad_year")
+            university = request.form.get("university")
+
+            # Validate graduation year if provided
+            if grad_year:
+                try:
+                    grad_year = int(grad_year)
+                except ValueError:
+                    return render_template(
+                        "signup.html",
+                        error="Please enter a valid graduation year."
+                    )
+            else:
+                grad_year = None
+
+            # Hash the password before storing it
+            hashed_password = generate_password_hash(password)
+
+            connection = get_db_connection()
+
+            try:
+                cursor = connection.cursor()
+
+                cursor.execute("""
+                    INSERT INTO users (
+                        name,
+                        email,
+                        password,
+                        grad_year,
+                        university
+                    )
+                    VALUES (%s, %s, %s, %s, %s)
+                """, (
+                    name,
+                    email,
+                    hashed_password,
+                    grad_year,
+                    university
+                ))
+
+                connection.commit()
+                cursor.close()
+
+            except UniqueViolation:
+                connection.rollback()
+
+                return render_template(
+                    "signup.html",
+                    error="An account with this email already exists."
+                )
+
+            finally:
+                connection.close()
+
+            return redirect(url_for("login"))
+
         return render_template("signup.html")
+
 
     @app.route("/dashboard")
     def dashboard():
 
-        # Temporary: Melissa's sample user ID from Phase 2
-        user_id = 2
+        # Redirect users who are not logged in
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        # Get the ID of the currently logged-in user
+        user_id = session["user_id"]
 
         connection = get_db_connection()
 
@@ -92,6 +206,27 @@ def register_routes(app):
                 ORDER BY job_type
             """)
             search_job_types = [row[0] for row in cursor.fetchall()]
+            
+            cursor.execute("""
+                SELECT
+                    p.position_id,
+                    c.company_name,
+                    p.job_title,
+                    STRING_AGG(DISTINCT s.skill_name, ', ' ORDER BY s.skill_name) AS matching_skills,
+                    COUNT(DISTINCT s.skill_id) AS matching_skill_count
+                FROM position p
+                JOIN company c ON p.company_id = c.company_id
+                JOIN position_skill ps ON p.position_id = ps.position_id
+                JOIN skill s ON ps.skill_id = s.skill_id
+                JOIN user_skill us ON s.skill_id = us.skill_id
+                WHERE us.user_id = %s
+                GROUP BY p.position_id, c.company_name, p.job_title
+                ORDER BY matching_skill_count DESC, p.job_title
+                LIMIT 5
+            """, (user_id,))
+
+            skill_matched_positions = cursor.fetchall()
+            
             cursor.close()
 
         finally:
@@ -103,16 +238,11 @@ def register_routes(app):
             total_interviews=total_interviews,
             recent_applications=recent_applications,
             search_companies=search_companies,
-            search_job_types=search_job_types
+            search_job_types=search_job_types,
+            skill_matched_positions=skill_matched_positions
         )
 
-    @app.route("/db-test")
-    def db_test():
-        try:
-            connection = get_db_connection()
-            connection.close()
-
-            return "Database connection successful!"
-
-        except Exception as e:
-            return f"Database connection failed: {e}", 500
+    @app.route("/logout")
+    def logout():
+        session.clear()
+        return redirect(url_for("login"))

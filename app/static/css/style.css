@@ -17,24 +17,24 @@ header {
     padding: 20px 40px;
 }
 
-    header h1 {
-        margin-bottom: 15px;
-    }
+header h1 {
+    margin-bottom: 15px;
+}
 
 nav {
     display: flex;
     gap: 25px;
 }
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-    }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        nav a:hover {
-            text-decoration: underline;
-        }
+nav a:hover {
+    text-decoration: underline;
+}
 
 main {
     max-width: 1200px;
@@ -48,11 +48,10 @@ main {
 }
 
 .dashboard-container > p {
-    color: #666;
+    color: dimgray;
     margin-bottom: 25px;
 }
 
-/* Application overview cards */
 .dashboard-overview {
     display: flex;
     gap: 20px;
@@ -77,15 +76,14 @@ main {
     margin-bottom: 12px;
 }
 
-/* Opportunity search */
 .opportunities-section {
     margin-bottom: 35px;
 }
 
-    .opportunities-section h3,
-    .recent-applications h3 {
-        margin-bottom: 18px;
-    }
+.opportunities-section h3,
+.recent-applications h3 {
+    margin-bottom: 18px;
+}
 
 .opportunities-grid {
     display: flex;
@@ -100,29 +98,27 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-    .opportunity-card h4 {
-        margin-bottom: 10px;
-    }
+.opportunity-card h4 {
+    margin-bottom: 10px;
+}
 
-    .opportunity-card p {
-        color: #666;
-        margin-bottom: 18px;
-    }
+.opportunity-card p {
+    color: dimgray;
+    margin-bottom: 18px;
+}
 
-    /* Dashboard links */
-    .dashboard-card a,
-    .opportunity-card a {
-        color: #315b85;
-        font-weight: bold;
-        text-decoration: none;
-    }
+.dashboard-card a,
+.opportunity-card a {
+    color: steelblue;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        .dashboard-card a:hover,
-        .opportunity-card a:hover {
-            text-decoration: underline;
-        }
+.dashboard-card a:hover,
+.opportunity-card a:hover {
+    text-decoration: underline;
+}
 
-/* Recent applications table */
 .recent-applications table {
     width: 100%;
     border-collapse: collapse;
@@ -147,14 +143,12 @@ main {
     border-bottom: none;
 }
 
-/* Smaller screens */
 @media (max-width: 700px) {
     .dashboard-overview,
     .opportunities-grid {
         flex-direction: column;
     }
 }
-
 
 /* Position Search */
 .position-search {
@@ -165,9 +159,9 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-    .position-search h3 {
-        margin-bottom: 18px;
-    }
+.position-search h3 {
+    margin-bottom: 18px;
+}
 
 .search-bar {
     display: flex;
@@ -175,27 +169,27 @@ main {
     margin-bottom: 15px;
 }
 
-    .search-bar input {
-        flex: 1;
-    }
+.search-bar input {
+    flex: 1;
+}
 
-    .search-bar input,
-    .search-filters input,
-    .search-filters select {
-        padding: 11px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 14px;
-    }
+.search-bar input,
+.search-filters input,
+.search-filters select {
+    padding: 11px;
+    border: 1px solid silver;
+    border-radius: 5px;
+    font-size: 14px;
+}
 
-    .search-bar button {
-        padding: 11px 22px;
-        background-color: #263445;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
+.search-bar button {
+    padding: 11px 22px;
+    background-color: #263445;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
 
 .search-filters {
     display: flex;
@@ -203,24 +197,24 @@ main {
     flex-wrap: wrap;
 }
 
-    .search-filters > * {
-        flex: 1;
-        min-width: 150px;
-    }
+.search-filters > * {
+    flex: 1;
+    min-width: 150px;
+}
 
 /* Skill-based Positions */
 .recommended-positions {
     margin-bottom: 35px;
 }
 
-    .recommended-positions h3 {
-        margin-bottom: 12px;
-    }
+.recommended-positions h3 {
+    margin-bottom: 12px;
+}
 
-    .recommended-positions > p {
-        color: #666;
-        margin-bottom: 18px;
-    }
+.recommended-positions > p {
+    color: dimgray;
+    margin-bottom: 18px;
+}
 
 @media (max-width: 700px) {
     .search-bar,
@@ -228,7 +222,6 @@ main {
         flex-direction: column;
     }
 }
-
 
 /* Landing Page */
 .landing-container {
@@ -241,17 +234,17 @@ main {
     margin: 0 auto 60px;
 }
 
-    .landing-content h2 {
-        font-size: 36px;
-        margin-bottom: 20px;
-    }
+.landing-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
 
-    .landing-content > p {
-        color: #666;
-        font-size: 18px;
-        line-height: 1.6;
-        margin-bottom: 30px;
-    }
+.landing-content > p {
+    color: dimgray;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+ }
 
 .landing-features {
     display: flex;
@@ -267,14 +260,14 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-    .landing-feature h3 {
-        margin-bottom: 12px;
-    }
+.landing-feature h3 {
+    margin-bottom: 12px;
+}
 
-    .landing-feature p {
-        color: #666;
-        line-height: 1.5;
-    }
+.landing-feature p {
+    color: dimgray;
+    line-height: 1.5;
+}
 
 @media (max-width: 700px) {
     .landing-features {
@@ -314,7 +307,7 @@ main {
 }
 
 .landing-button:hover {
-    background-color: #3b526b;
+    background-color: slategray;
 }
 
 .signup-button:hover {
@@ -323,7 +316,7 @@ main {
 
 /* Companies & Positions (Gabriela) */
 .page-subtitle {
-    color: #666;
+    color: dimgray;
     margin: 8px 0 25px;
 }
 
@@ -350,7 +343,7 @@ main {
         flex: 1;
         min-width: 150px;
         padding: 11px;
-        border: 1px solid #ccc;
+        border: 1px solid silver;
         border-radius: 5px;
         font-size: 14px;
     }
@@ -448,8 +441,108 @@ main {
     .form-grid input,
     .form-grid select {
         padding: 11px;
-        border: 1px solid #ccc;
+        border: 1px solid silver;
         border-radius: 5px;
         font-size: 14px;
         font-weight: normal;
     }
+
+/* Recommended Positions */
+.recommended-position-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.recommended-position-card h4 {
+    margin-bottom: 8px;
+    color: #263445;
+}
+
+.recommended-position-card p {
+    color: dimgray;
+    margin-bottom: 6px;
+}
+
+/* Login and Signup Pages */
+.login-container,
+.signup-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.login-container h2,
+.signup-container h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: #263445;
+}
+
+.login-container > p,
+.signup-container > p {
+    text-align: center;
+    color: dimgray;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.login-container .form-group,
+.signup-container .form-group {
+    margin-bottom: 18px;
+}
+
+.login-container label,
+.signup-container label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.login-container input,
+.signup-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid silver;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.login-container button,
+.signup-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #263445;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container button:hover,
+.signup-container button:hover {
+    background-color: slategray;
+}
+
+.login-container a,
+.signup-container a {
+    color: steelblue;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-container a:hover,
+.signup-container a:hover {
+    text-decoration: underline;
+}
+
+.logout-link {
+    margin-left: auto;
+}
