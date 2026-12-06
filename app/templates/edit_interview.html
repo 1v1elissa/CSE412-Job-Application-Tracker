@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Reschedule Interview | Job Application Tracker{% endblock %}
+
+{% block content %}
+
+<section class="positions-container">
+    <h2>Reschedule Interview — {{ interview[2] }} ({{ interview[3] }}, Round {{ interview[1] }})</h2>
+    <p class="page-subtitle"><a href="{{ url_for('interviews') }}">Back to Interviews</a></p>
+
+    <section class="form-card">
+
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('edit_interview', application_id=interview[0], round_number=interview[1]) }}">
+
+            <div class="form-grid">
+                <label>Interview Date &amp; Time
+                    <input type="datetime-local" name="interview_date"
+                           value="{{ interview[4].strftime('%Y-%m-%dT%H:%M') if interview[4] else '' }}">
+                </label>
+
+                <label>Interview Type
+                    <select name="interview_type">
+                        <option value="">—</option>
+                        {% for option in ["HR Screening", "Technical Screen", "Behavioral Screen", "Virtual Onsite", "Final Round"] %}
+                        <option value="{{ option }}" {% if interview[5] == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>Notes
+                    <input type="text" name="notes" value="{{ interview[6] or '' }}">
+                </label>
+            </div>
+
+            <div class="form-row form-row-spaced">
+                <button type="submit">Save Changes</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</section>
+
+{% endblock %}

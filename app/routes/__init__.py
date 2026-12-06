@@ -3,7 +3,8 @@ from app.database.database import get_db_connection
 from app.routes.companies import register_company_routes
 from app.routes.positions import register_position_routes
 from app.routes.applications import register_application_routes
-
+from app.routes.skills import register_skill_routes
+from app.routes.interviews import register_interview_routes
 from werkzeug.security import generate_password_hash, check_password_hash
 from psycopg.errors import UniqueViolation
 
@@ -12,6 +13,8 @@ def register_routes(app):
     register_position_routes(app) #positions page (Gabriela Martinez)
 
     register_application_routes(app)
+    register_skill_routes(app) #skills page
+    register_interview_routes(app) #interviews page
 
     @app.route("/")
     def landing_page():

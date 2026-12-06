@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Skills | Job Application Tracker{% endblock %}
+
+{% block content %}
+
+<section class="positions-container">
+
+    <h2>Skills</h2>
+    <p class="page-subtitle">Manage your technical skills and proficiency levels to match with open positions.</p>
+
+    {% if message %}
+    <p class="info-message">{{ message }}</p>
+    {% endif %}
+
+    <section class="form-card">
+
+        <h3>Add a Skill</h3>
+
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('skills') }}">
+            <div class="form-row">
+                <select name="skill_id">
+                    <option value="">Select an existing skill...</option>
+                    {% for s in all_skills %}
+                    <option value="{{ s[0] }}">{{ s[1] }}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="new_skill_name" placeholder="Or type a new skill name...">
+                <select name="proficiency" required>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                </select>
+                <button type="submit">Save Skill</button>
+            </div>
+        </form>
+
+    </section>
+
+    <section class="data-table">
+        <h3>Your Skills</h3>
+
+        {% if user_skills %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Proficiency</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for us in user_skills %}
+                <tr>
+                    <td>{{ us[1] }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('update_skill', skill_id=us[0]) }}" class="form-row">
+                            <select name="proficiency">
+                                {% for level in ["Beginner", "Intermediate", "Advanced", "Expert"] %}
+                                <option value="{{ level }}" {% if us[2] == level %}selected{% endif %}>{{ level }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                    <td class="row-actions">
+                        <form method="POST" action="{{ url_for('delete_skill', skill_id=us[0]) }}"
+                              onsubmit="return confirm('Remove this skill from your profile?');">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No skills added yet. Add one above.</p>
+        {% endif %}
+    </section>
+
+    <section class="data-table">
+        <h3>Recommended Skills for Tracked Positions</h3>
+        <p class="page-subtitle">Skills listed on open positions that are not yet on your profile.</p>
+
+        {% if missing_skills %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Missing Skill</th>
+                    <th>Importance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ms in missing_skills %}
+                <tr>
+                    <td>{{ ms[0] }}</td>
+                    <td>{{ ms[1] }}</td>
+                    <td>{{ ms[2] }}</td>
+                    <td>{{ ms[3] or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>You already possess all skills required for the current positions!</p>
+        {% endif %}
+    </section>
+
+</section>
+
+{% endblock %}
